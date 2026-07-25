@@ -1,0 +1,6 @@
+{
+  "url": "https://example.com/my-sms-webhook",
+  "key": "",
+  "keyHeader": "x-api-key",
+  "cronSecret": "CHANGE_TO_A_LONG_RANDOM_SECRET"
+}

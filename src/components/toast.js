@@ -1,0 +1,1 @@
+export function toast(message,type='info'){const el=document.createElement('div');el.className=`toast ${type}`;el.textContent=message;document.querySelector('#toast-root').append(el);setTimeout(()=>el.remove(),3600);}

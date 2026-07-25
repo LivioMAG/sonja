@@ -1,0 +1,2 @@
+import { validatePublicConfig } from '../lib/validators.js';
+export async function loadConfig(){let response;try{response=await fetch('/config/supabase.config.json',{cache:'no-store'});}catch{throw new Error('Die Supabase-Konfiguration konnte nicht geladen werden.');}if(!response.ok)throw new Error('Bitte public/config/supabase.config.json erstellen.');return validatePublicConfig(await response.json());}
