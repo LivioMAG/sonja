@@ -1,0 +1,4 @@
+do $$ begin perform cron.unschedule(jobid) from cron.job where jobname='process-reminders-every-minute'; exception when others then null; end $$;
+select vault.create_secret('{{PROJECT_URL}}','miteinander_project_url','URL der Edge Function');
+select vault.create_secret('{{CRON_SECRET}}','miteinander_cron_secret','Secret des Cron-Aufrufs');
+select cron.schedule('process-reminders-every-minute','* * * * *',format($job$select net.http_post(url := %L || '/functions/v1/process-reminders',headers := jsonb_build_object('Content-Type','application/json','x-cron-secret',%L),body := '{}'::jsonb,timeout_milliseconds := 8000);$job$,(select decrypted_secret from vault.decrypted_secrets where name='miteinander_project_url'),(select decrypted_secret from vault.decrypted_secrets where name='miteinander_cron_secret')));

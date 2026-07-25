@@ -1,0 +1,1 @@
+export const notFoundView=()=>`<section class="center-card"><span class="status-icon">?</span><h1>Seite nicht gefunden</h1><p>Dieser Link ist ungültig oder nicht mehr verfügbar.</p><a class="button" href="#/">Zur Startseite</a></section>`;

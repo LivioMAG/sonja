@@ -1,0 +1,2 @@
+import { supabase } from './supabase-client.js';
+export function roomRealtime(roomId,onChange,onError){const tables=['rooms','room_participants','bring_items','expenses','expense_contributions'];const channel=supabase().channel(`room:${roomId}`);tables.forEach(table=>channel.on('postgres_changes',{event:'*',schema:'public',table,...(table==='expense_contributions'?{}:{filter:table==='rooms'?`id=eq.${roomId}`:`room_id=eq.${roomId}`})},()=>onChange(table)));channel.subscribe(status=>{if(status==='CHANNEL_ERROR')onError();});return()=>supabase().removeChannel(channel);}

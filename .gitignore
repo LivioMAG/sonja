@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/config/supabase.config.json
+config/webhook.config.json
+supabase/.env.local
+.env
+.DS_Store
